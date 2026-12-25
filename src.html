@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電影金曲猜猜看｜聽歌猜片互動教案</title>
+<meta name="description" content="22 首華語電影歌曲：先聽副歌，再看電影畫面、片名、第一個字、最後一個字四個提示，公布答案後看歌曲影片、電影預告片，讀歌曲與電影的故事。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1e9dc;--card:#fffdf8;--ink:#2a1f22;--ink2:#665558;--red:#8c1f2d;--red2:#641420;--gold:#c8963e;--line:#dccdb8;--mk:#ffe08a;--sh:0 2px 4px rgba(42,31,34,.12),0 12px 26px rgba(42,31,34,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#3a1118;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;background:radial-gradient(circle at 20% 10%,#fbf5ea,transparent 60%),var(--bg)}
+.se{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:5px solid #1a5fb4;outline-offset:3px}
+.view{position:absolute;inset:0;display:none}.view.on{display:block}
+.btn{height:74px;padding:0 30px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-size:30px;font-weight:900;white-space:nowrap;box-shadow:var(--sh)}
+.btn:active{transform:translateY(3px)}.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+/* 首頁：紅絨布幕與電影票 */
+#home .l{position:absolute;left:0;top:0;width:660px;height:900px;padding:46px 56px 46px 60px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:repeating-linear-gradient(90deg,rgba(0,0,0,.26) 0 6px,transparent 30px 52px,rgba(0,0,0,.26) 82px),linear-gradient(#a32636,#6d1623);box-shadow:8px 0 26px rgba(42,31,34,.35)}
+#home h1{font-size:128px;line-height:1.14;letter-spacing:4px;text-shadow:0 4px 0 rgba(0,0,0,.25)}#home h1 span{display:block;white-space:nowrap}#home h1 span+span{color:#ffd98a}
+#home p{font-size:33px;line-height:1.5;font-weight:700}
+#reel{width:100%;height:150px;display:block}
+#flt{display:flex;gap:12px}#flt button{flex:1;height:72px;border-radius:14px;border:2px solid rgba(255,255,255,.5);background:rgba(0,0,0,.22);font-size:27px;font-weight:900;white-space:nowrap}#flt button.on{background:#ffd98a;color:var(--red2);border-color:#ffd98a}
+.hb{display:flex;gap:12px}.hb .btn{color:var(--ink);height:88px;padding:0 18px;font-size:26px;border:0}.hb .pri{flex:1;font-size:36px;background:#ffd98a;color:var(--red2)}
+#grid{position:absolute;left:706px;top:46px;width:844px;height:808px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:16px}
+.tile{position:relative;background:radial-gradient(circle at 0 50%,transparent 13px,var(--card) 14px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 13px,var(--card) 14px) right/51% 100% no-repeat;filter:drop-shadow(0 4px 7px rgba(42,31,34,.2));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden}
+.tile .n{font-size:58px;line-height:1.1;color:var(--red)}.tile.done .n{font-size:32px;padding:0 20px;white-space:nowrap}
+#grid.big .n{font-size:96px}#grid.big .tile.done .n{font-size:32px}#grid.big .d{font-size:30px}
+.tile .d{font-size:24px;font-weight:900;color:var(--ink2)}.tile.done{opacity:.72}
+/* 上方列 */
+.top{z-index:3;position:absolute;left:40px;right:40px;top:24px;height:74px;display:flex;align-items:center;gap:20px}
+.top .no{font-size:40px;font-weight:900;flex:1}.top .no small{font-size:27px;color:var(--ink2);margin-left:14px}
+.top .no em{font-style:normal;font-size:26px;background:var(--red);color:#fff;border-radius:10px;padding:5px 16px;margin-left:16px;vertical-align:4px}
+/* 銀幕 */
+#scr{position:absolute;left:40px;top:116px;width:880px;height:495px;border-radius:14px;overflow:hidden;background:#17100f;box-shadow:0 0 0 10px #3a2024,0 0 0 13px var(--gold),var(--sh)}
+#scr .v{position:absolute;inset:0;opacity:0;pointer-events:none}#scr .v iframe,#scr .v>div{width:100%;height:100%;border:0}
+#cov{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;background:repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0 6px,transparent 34px 60px,rgba(0,0,0,.3) 92px),linear-gradient(#a32636,#641420)}
+#cov svg{width:300px;height:190px}#cov b{font-size:46px}#cov .pl{height:88px;padding:0 52px;border-radius:44px;background:#ffd98a;color:var(--red2);font-size:38px;font-weight:900}
+#cov .rl{transform-box:fill-box;transform-origin:center}#cov.go .rl{animation:sp 3s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#cov.go .rl{animation:none}}
+#mask{position:absolute;left:0;right:0;top:0;z-index:2;background:#0c0808;display:none}
+#play.sc:not(.rev) #v1{opacity:1}#play.sc:not(.rev) #cov{display:none}#play.sc:not(.rev) #mask{display:block}
+#play.rev #cov,#play:not(.rev) #ans,#play.rev #guess{display:none}#play.rev #scr .v.on{opacity:1;pointer-events:auto}
+/* 提示 */
+#hs{position:absolute;left:960px;right:40px;top:106px;height:515px;display:grid;grid-template-rows:1fr 1.45fr 1fr;grid-template-columns:1fr 1fr;gap:16px}
+#hs button{background:var(--card);border-radius:20px;box-shadow:var(--sh);border:3px solid var(--red);font-size:36px;font-weight:900;line-height:1.3;padding:8px 18px;overflow:hidden}
+#hs button small{display:block;font-size:26px;font-weight:700;color:var(--ink2)}#hs .w{grid-column:1/3}#hs button.used{border-color:var(--gold);background:#fff6df}
+#h2 .ft{display:block;font-size:50px;line-height:1.25;color:var(--red)}#h2 small i{font-style:normal;white-space:nowrap}
+#wd{position:absolute;left:40px;right:40px;top:644px;height:142px;background:var(--card);border-radius:20px;box-shadow:var(--sh);display:flex;align-items:center;justify-content:center;gap:16px}
+#wd span{font-size:32px;font-weight:900;margin-right:14px}#wd b{width:108px;height:108px;border-radius:14px;border:3px dashed #bfae97;display:grid;place-items:center;font-size:54px;color:#bfae97}
+#wd b.f{border:0;background:var(--red);color:#fff;font-family:"Noto Serif TC",serif;font-size:74px}
+.bot{position:absolute;left:40px;right:40px;bottom:22px;height:74px;display:flex;align-items:center;gap:16px}
+.bot .tip{flex:1;font-size:30px;font-weight:700;color:var(--ink2);white-space:nowrap}
+/* 答案 */
+#tabs{position:absolute;left:40px;top:630px;width:880px;height:84px;display:flex;gap:14px}#tabs button{flex:1;background:var(--card);border-radius:16px;box-shadow:var(--sh);border:4px solid var(--card);font-size:34px;font-weight:900}#tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
+#ctl{position:absolute;left:40px;top:726px;width:880px;height:62px;display:flex;gap:12px}#ctl .btn{height:62px;font-size:26px;padding:0 16px;flex:1}
+#msg{position:absolute;left:40px;top:542px;width:880px;height:69px;z-index:4;background:rgba(23,16,15,.94);color:#fff;font-size:27px;font-weight:700;display:none;align-items:center;justify-content:center;gap:24px}#msg a{color:#ffd98a}
+#rt{position:absolute;left:960px;right:40px;top:106px;height:682px;display:flex;flex-direction:column;gap:12px}
+#song{font-size:80px;line-height:1.2;height:98px;white-space:nowrap;overflow:hidden;color:var(--red)}
+#inf{font-size:27px;font-weight:700;line-height:1.45;height:80px;overflow:hidden}#inf b{font-weight:900}
+.bx{position:relative;background:var(--card);border-radius:18px;box-shadow:var(--sh);text-align:left;padding:16px 24px 14px;display:flex;flex-direction:column;overflow:hidden}
+.bx h3{font-size:25px;font-weight:900;color:var(--ink2);margin-bottom:6px;flex:none}.bx div{flex:1;min-height:0;font-weight:700;line-height:1.56;overflow:hidden}
+#story{flex:1;min-height:0}#talk{height:158px;background:var(--red2);color:#fff}#talk h3{color:#ffd98a}#talk div{line-height:1.36}
+mark{background:linear-gradient(transparent 52%,var(--mk) 52%);color:var(--red);font-weight:900;padding:0 2px}#talk mark{background:none;color:#ffe08a;padding:0}
+#play.big #scr{left:0;top:0;width:1600px;height:900px;border-radius:0;z-index:20;box-shadow:none}#small{display:none}#play.big #small{display:block;position:absolute;right:24px;top:24px;z-index:21}
+/* 對照表、放大 */
+#lt{position:absolute;left:40px;right:40px;top:112px;bottom:24px;overflow:auto;background:var(--card);border-radius:18px;padding:12px 24px;box-shadow:var(--sh)}
+#lt table{width:100%;border-collapse:collapse;font-size:23px;font-weight:700}#lt td,#lt th{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}#lt a{color:#8c1f2d}
+#zoom{position:absolute;inset:0;z-index:40;background:var(--card);display:none;padding:70px 100px}#zoom.on{display:flex;align-items:center;justify-content:center}
+#zt{max-width:100%;max-height:100%;overflow:hidden;font-weight:900;line-height:1.55}#zt.q{text-align:center;line-height:1.6}#zt.q p{display:block}#zt mark{padding:0 6px;background:linear-gradient(transparent 46%,var(--mk) 46%)}
+</style></head><body><div id="stage">
+<div class="view" id="home"><div class="l">
+ <h1 class="se"><span>電影金曲</span><span>猜猜看</span></h1>
+ <svg id="reel" viewBox="0 0 620 150" aria-hidden="true"><path d="M75 137H545V150H75z" fill="#2a1416"/><path d="M75 143.500H545" stroke="#ffd98a" stroke-width="5" stroke-dasharray="9 9"/><g class="rl"><circle cx="75" cy="75" r="62" fill="#ffd98a"/><circle cx="105.0" cy="75.0" r="13" fill="#641420"/><circle cx="84.3" cy="103.5" r="13" fill="#641420"/><circle cx="50.7" cy="92.7" r="13" fill="#641420"/><circle cx="50.7" cy="57.3" r="13" fill="#641420"/><circle cx="84.3" cy="46.5" r="13" fill="#641420"/><circle cx="75" cy="75" r="8" fill="#641420"/></g><g class="rl"><circle cx="545" cy="75" r="62" fill="#ffd98a"/><circle cx="575.0" cy="75.0" r="13" fill="#641420"/><circle cx="554.3" cy="103.5" r="13" fill="#641420"/><circle cx="520.7" cy="92.7" r="13" fill="#641420"/><circle cx="520.7" cy="57.3" r="13" fill="#641420"/><circle cx="554.3" cy="46.5" r="13" fill="#641420"/><circle cx="545" cy="75" r="8" fill="#641420"/></g><path d="M200 30h220v84H200z" fill="#2a1416"/><path d="M200 40h220M200 104h220" stroke="#ffd98a" stroke-width="8" stroke-dasharray="12 12"/><path d="M290 52v40l38-20z" fill="#ffd98a"/></svg>
+ <p>先聽一段電影歌曲，猜猜歌名。<br>猜不到，就看電影畫面找線索。</p>
+ <div id="flt"></div>
+ <div class="hb"><button class="btn pri" id="bGo"></button><button class="btn" id="bList">歌曲對照表</button><button class="btn" id="bReset">重新開始</button></div>
+</div><div id="grid"></div></div>
+<div class="view" id="play">
+ <div class="top"><button class="btn" id="bHome">回目錄</button><div class="no" id="no"></div></div>
+ <div id="scr"><div class="v" id="v0"></div><div class="v" id="v1"></div><div id="mask"></div>
+  <div id="cov"><svg viewBox="0 0 300 160" aria-hidden="true"><g class="rl"><circle cx="80" cy="75" r="62" fill="#ffd98a"/><circle cx="110.0" cy="75.0" r="13" fill="#641420"/><circle cx="89.3" cy="103.5" r="13" fill="#641420"/><circle cx="55.7" cy="92.7" r="13" fill="#641420"/><circle cx="55.7" cy="57.3" r="13" fill="#641420"/><circle cx="89.3" cy="46.5" r="13" fill="#641420"/><circle cx="80" cy="75" r="8" fill="#641420"/></g><g class="rl"><circle cx="220" cy="75" r="62" fill="#ffd98a"/><circle cx="250.0" cy="75.0" r="13" fill="#641420"/><circle cx="229.3" cy="103.5" r="13" fill="#641420"/><circle cx="195.7" cy="92.7" r="13" fill="#641420"/><circle cx="195.7" cy="57.3" r="13" fill="#641420"/><circle cx="229.3" cy="46.5" r="13" fill="#641420"/><circle cx="220" cy="75" r="8" fill="#641420"/></g><path d="M80 143h140" stroke="#ffd98a" stroke-width="7"/></svg><b id="cs"></b><button class="pl" id="bPl"></button></div></div>
+ <button class="btn" id="small">縮回</button><div id="msg"></div>
+ <div id="guess"><div id="hs"><button id="h1" class="w"></button><button id="h2" class="w"></button><button id="h3">提示三<small>歌名第一個字</small></button><button id="h4">提示四<small>歌名最後一個字</small></button></div>
+  <div id="wd"></div>
+  <div class="bot"><span class="tip" id="tip" aria-live="polite"></span><button class="btn pri" id="bAns">公布答案</button></div></div>
+ <div id="ans"><div id="tabs"><button id="t0">歌曲影片</button><button id="t1"></button></div>
+  <div id="ctl"><button class="btn" id="bEar">早 2 秒</button><button class="btn" id="bLate">晚 2 秒</button><button class="btn" id="bBig">放大影片</button></div>
+  <div id="rt"><div id="song" class="se"></div><div id="inf"></div><button class="bx" id="story"><h3>歌與電影的故事（點一下放大）</h3><div></div></button><button class="bx" id="talk"><h3>聊一聊（點一下放大）</h3><div></div></button></div>
+  <div class="bot"><button class="btn" id="bBack">回到猜歌</button><span class="tip" id="tip2"></span><button class="btn pri" id="bNx"></button></div></div>
+</div>
+<div class="view" id="list"><div class="top"><button class="btn" id="bLh">回目錄</button><div class="no">歌曲對照表 <small>帶領者備課用，會看到答案</small></div></div><div id="lt"></div></div>
+<div id="zoom"><div id="zt"></div></div>
+</div>
+<script>
+const S=__DATA__,K="movie1.";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LS={g:k=>{try{return JSON.parse(localStorage.getItem(K+k))}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}};
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);$("#stage").style.transform=`scale(${s}) translate(-50%,-50%)`}addEventListener("resize",fit);fit();
+const GP={a:"懷舊國片",b:"華語經典",c:"青春國片"},FL={all:["全部",()=>1],a:[GP.a,a=>a.g==="a"],b:[GP.b,a=>a.g==="b"],c:[GP.c,a=>a.g==="c"]};
+const shuf=()=>{const a=S.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let ORD=LS.g("ord");if(!Array.isArray(ORD)||ORD.length!==S.length||new Set(ORD).size!==S.length||ORD.some(x=>!S[x])){ORD=shuf();LS.s("ord",ORD)}
+let done=new Set((LS.g("done")||[]).filter(x=>S[x])),flt=FL[LS.g("flt")]?LS.g("flt"):"all",off=LS.g("off")||{};
+let pos=0,H=[0,0,0,0,0],rev=0,sel=-1,sess=0,heard=0,tab=0;
+const L=()=>ORD.filter(i=>FL[flt][1](S[i])),cur=()=>S[L()[pos]];
+const show=v=>$$(".view").forEach(x=>x.classList.toggle("on",x.id===v));
+function fitT(e,max,min){let f=max;e.style.fontSize=f+"px";while(f>min&&(e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1))e.style.fontSize=--f+"px"}
+const rich=t=>t.replace(/\*\*(.+?)\*\*/g,"<mark>$1</mark>");
+const undone=()=>{const p=L().findIndex(i=>!done.has(i));return p<0?0:p};
+function home(){kill();show("home");$("#flt").innerHTML="";
+ for(const k in FL){const b=document.createElement("button");b.className=k===flt?"on":"";b.textContent=FL[k][0];b.setAttribute("aria-pressed",k===flt);b.onclick=()=>{flt=k;LS.s("flt",k);home()};$("#flt").append(b)}
+ $("#grid").innerHTML="";$("#grid").classList.toggle("big",L().length<=9);$("#grid").style.gridTemplateColumns=`repeat(${L().length>9?4:2},1fr)`;
+ L().forEach((si,p)=>{const a=S[si],d=done.has(si),b=document.createElement("button");b.className="tile"+(d?" done":"");
+  b.innerHTML=`<span class="n se">${d?a.t:p+1}</span><span class="d">${d?a.y+" 年":GP[a.g]}</span>`;b.setAttribute("aria-label",d?a.t:`第 ${p+1} 首`);b.onclick=()=>open_(p);$("#grid").append(b);if(d)fitT(b.querySelector(".n"),L().length>9?32:60,18)});
+ const n=L().filter(i=>done.has(i)).length;$("#bGo").textContent=n&&n<L().length?`接著猜第 ${undone()+1} 首`:"開始猜歌"}
+function open_(p){kill();pos=p;H=[0,0,0,0,0];rev=heard=0;sel=-1;show("play");render();prep()}
+function render(){const a=cur(),c=[...a.t],P=$("#play").classList;P.toggle("rev",!!rev);if(rev||sel!==1)P.remove("sc");
+ $("#no").innerHTML=`第 ${pos+1} 首<small>共 ${L().length} 首</small><em>${GP[a.g]}・${a.l}歌</em>`;if(rev)return;
+ $("#cov").classList.toggle("go",sel>=0);$("#cs").textContent=sel===0?"播放中，仔細聽":sel===1?"電影畫面準備中":heard?"再聽一次，或打開提示":"電影歌曲，準備開演";
+ $("#bPl").style.display=sel===1?"none":"";$("#bPl").textContent=sel===0?"停止":heard?"再聽一次":"播放歌曲";
+ $("#h1").innerHTML=(H[1]?"再看一次電影畫面":"提示一　電影畫面")+"<small>無聲播放一小段預告</small>";
+ $("#h2").innerHTML=H[2]?`<small>電影名稱</small><span class="ft se">${a.fh}</span><small>${a.fh===a.f?"":a.fh.includes("差")?"":a.fh.replace(/○/g,"")?"○ 就是歌名　":"片名和歌名一樣　"}<i>${a.y} 年</i>　<i>主演：${a.c}</i></small>`:"提示二　電影名稱<small>片名、年代和主演</small>";
+ if(H[2])$("#h2 .ft").style.fontSize=(a.fh.length>13?32:a.fh.length>9?40:58)+"px";
+ for(let i=1;i<5;i++)$("#h"+i).classList.toggle("used",!!H[i]);
+ $("#wd").innerHTML="<span>歌名</span>"+c.map((x,i)=>(H[3]&&i===0)||(H[4]&&i===c.length-1)?`<b class="f">${x}</b>`:"<b>？</b>").join("");
+ $("#tip").textContent=T||(sel===0?"聽旋律，也聽歌手的聲音":sel===1?"看看演員、服裝和場景，想到哪部電影？":!heard?"先按播放，聽一段電影歌曲":H.indexOf(0,1)<0?"提示都打開了，一起說出歌名":"猜到了嗎？需要的話，打開下一個提示");T=""}
+let T="";
+let api_=null;const api=()=>api_||(api_=new Promise((r,j)=>{window.onYouTubeIframeAPIReady=r;const t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";t.onerror=()=>{api_=null;j("net")};document.head.append(t)}));
+// 播放器 0=歌曲 1=預告片；各自從指定秒數開始
+let P=[],tm=0,wd=0,un=0;const ID=i=>i?cur().tr:cur().id,ST=i=>i?(rev?0:Math.max(0,cur().sc[0]-4)):Math.max(0,cur().st+(off[cur().id]||0));
+function mk(i){if(P[i])return P[i];const s=sess,o=P[i]={p:null};
+ o.pr=api().then(()=>new Promise((r,j)=>{if(s!==sess)return j("old");$("#v"+i).innerHTML="<div></div>";
+  new YT.Player($("#v"+i).firstChild,{videoId:ID(i),width:"100%",height:"100%",playerVars:{start:Math.floor(ST(i)),controls:1,rel:0,playsinline:1,iv_load_policy:3,cc_load_policy:0},
+   events:{onReady:e=>{o.p=e.target;r(e.target)},onError:e=>{if(P[i]===o)P[i]=null;j(e.data)}}})})).catch(e=>{if(P[i]===o)P[i]=null;throw e});return o}
+function prep(){const s=sess;[0,1].forEach(i=>setTimeout(()=>{if(s===sess)mk(i).pr.catch(()=>{})},i*500))}
+function halt(){clearInterval(tm);clearTimeout(wd);un=0;$("#play").classList.remove("sc");P.forEach(o=>{try{o&&o.p&&o.p.pauseVideo()}catch(e){}})}
+function kill(){sess++;halt();P.forEach(o=>{try{o&&o.p&&o.p.destroy()}catch(e){}});P=[];$$("#scr .v").forEach(e=>{e.innerHTML="";e.classList.remove("on")});$("#play").classList.remove("big");$("#msg").style.display="none"}
+function stop(){halt();sel=-1;render()}
+function fail(i,t){if(!rev){halt();sel=-1;T=t;render();return}const m=$("#msg");m.style.display="flex";m.innerHTML=`<span>${t}</span><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${ID(i)}&t=${Math.floor(ST(i))}s">在 YouTube 開啟</a>`}
+function run(i,len,mute,end){halt();sel=i;const s=sess,r=rev;mk(i).pr.then(p=>{if(s!==sess||sel!==i||r!==rev)return;const t0=ST(i),k=Date.now();if(mute)p.mute();else p.unMute();p.setVolume(100);p.seekTo(t0,true);p.playVideo();
+  wd=setTimeout(()=>{const x=p.getPlayerState();if(x!==1&&x!==3)fail(i,rev?"請點影片中間的播放鈕":"沒有開始播嗎？請再按一次")},12000);
+  if(len)tm=setInterval(()=>{const c=p.getCurrentTime();if(Date.now()-k<1200)return;if(mute)scene(p);if(p.getPlayerState()!==1)return;if(c>=t0+len&&c<t0+len+3){clearInterval(tm);end()}},150)}).catch(e=>{if(s===sess&&sel===i&&r===rev&&e!=="old")fail(i,"這支影片暫時放不出來，請再按一次")})}
+function listen(){heard=1;run(0,cur().ln,0,stop);render()}
+// 電影畫面：YouTube 開播或卡頓時會短暫顯示影片標題，所以連續播滿 3.4 秒才拉開布幕，一卡住就合上
+function scene(p){const C=$("#play").classList;if(p.getPlayerState()!==1){un=0;C.remove("sc");return}if(!un)un=Date.now();if(Date.now()-un>3400&&p.getCurrentTime()>=cur().sc[0]){$("#mask").style.height=cur().sc[2]+"%";C.add("sc")}}
+function look(){H[1]=1;un=0;run(1,Math.min(4,cur().sc[0])+cur().sc[1],1,stop);render()}
+function reveal(){halt();rev=1;sel=-1;done.add(L()[pos]);LS.s("done",[...done]);render();const a=cur();
+ $("#song").textContent=a.t;fitT($("#song"),80,40);$("#inf").innerHTML=`演唱：<b>${a.s}</b>　電影：<b>《${a.f}》</b>${a.y}<br>導演：${a.d}　主演：${a.c}`;fitT($("#inf"),27,18);
+ $("#t1").textContent=a.lb;const s=$("#story div"),t=$("#talk div");s.innerHTML=rich(a.ts);fitT(s,36,20);t.innerHTML=rich(a.q);fitT(t,32,22);
+ $("#bNx").textContent=pos>=L().length-1?"回目錄":"下一首";watch(0)}
+function watch(i){tab=i;$("#msg").style.display="none";[0,1].forEach(j=>{$("#t"+j).classList.toggle("on",j===i);$("#v"+j).classList.toggle("on",j===i)});
+ $("#bEar").style.visibility=$("#bLate").style.visibility=i?"hidden":"";run(i,0,0);$("#tip2").textContent=i?"看看電影的年代、服裝和場景":"跟著歌手一起哼唱"}
+const shift=d=>{const v=cur();off[v.id]=Math.max(-v.st,(off[v.id]||0)+d);LS.s("off",off);watch(0)};
+const next=()=>pos>=L().length-1?home():open_(pos+1);
+const hint=n=>{if(n===1)return sel===1?stop():look();H[n]=1;render()};
+const back=()=>{halt();rev=0;sel=-1;$("#play").classList.remove("big");$("#msg").style.display="none";$$("#scr .v").forEach(e=>e.classList.remove("on"));render()};
+const big=()=>$("#play").classList.toggle("big");
+function zoom(h,q){const z=$("#zt");$("#zoom").classList.add("on");z.classList.toggle("q",!!q);z.innerHTML=h;let f=q?120:84;for(;f>36;f--){z.style.fontSize=f+"px";if(z.scrollHeight<=760&&z.scrollWidth<=1400&&(!q||[...z.children].every(e=>e.getClientRects().length&&e.offsetHeight<f*1.7)))break}}
+const lines=t=>(t.match(/[^，。？]+[，。？]*/g)||[t]).map(x=>`<p>${x}</p>`).join("");
+$("#bGo").onclick=()=>open_(undone());$("#bReset").onclick=()=>{done.clear();LS.s("done",[]);ORD=shuf();LS.s("ord",ORD);home()};
+$("#bHome").onclick=$("#bLh").onclick=home;$("#bPl").onclick=()=>sel===0?stop():listen();
+[1,2,3,4].forEach(n=>$("#h"+n).onclick=()=>hint(n));$("#bAns").onclick=reveal;$("#bBack").onclick=back;$("#bNx").onclick=next;
+$("#t0").onclick=()=>watch(0);$("#t1").onclick=()=>watch(1);$("#bEar").onclick=()=>shift(-2);$("#bLate").onclick=()=>shift(2);$("#bBig").onclick=$("#small").onclick=big;
+$("#story").onclick=()=>zoom(rich(cur().ts));$("#talk").onclick=()=>zoom(lines(rich(cur().q)),1);$("#zoom").onclick=()=>$("#zoom").classList.remove("on");
+const yt=(i,t)=>`<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${i}">${t}</a>`;
+$("#bList").onclick=()=>{show("list");$("#lt").innerHTML="<table><tr><th>歌名</th><th>演唱</th><th>電影</th><th>年份</th><th>主演</th></tr>"+S.map(a=>`<tr><td>${yt(a.id,a.t)}</td><td>${a.s}</td><td>${yt(a.tr,a.f)}</td><td>${a.y}</td><td>${a.c}</td></tr>`).join("")+"</table>"};
+addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;if($("#zoom").classList.contains("on")){$("#zoom").classList.remove("on");e.preventDefault();return}
+ if(k==="Escape"){$("#play").classList.contains("big")?big():home();return}if(!$("#play").classList.contains("on"))return;
+ if(!rev&&k>="1"&&k<="4"){hint(+k);return}
+ if(k==="ArrowRight"){e.preventDefault();if(rev)next();else{const n=H.indexOf(0,1);n<0?reveal():hint(n)}}else if(k==="ArrowLeft"&&rev){e.preventDefault();back()}else if(rev&&k==="f")big()});
+setTimeout(()=>api().catch(()=>{}),200);home();
+document.fonts&&document.fonts.ready.then(()=>{if($("#home").classList.contains("on"))home()});
+</script></body></html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電影金曲猜猜看｜聽歌猜片互動教案</title>
+<meta name="description" content="22 首華語電影歌曲：先聽副歌，再看電影畫面、片名、第一個字、最後一個字四個提示，公布答案後看歌曲影片、電影預告片，讀歌曲與電影的故事。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1e9dc;--card:#fffdf8;--ink:#2a1f22;--ink2:#665558;--red:#8c1f2d;--red2:#641420;--gold:#c8963e;--line:#dccdb8;--mk:#ffe08a;--sh:0 2px 4px rgba(42,31,34,.12),0 12px 26px rgba(42,31,34,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#3a1118;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;background:radial-gradient(circle at 20% 10%,#fbf5ea,transparent 60%),var(--bg)}
+.se{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:5px solid #1a5fb4;outline-offset:3px}
+.view{position:absolute;inset:0;display:none}.view.on{display:block}
+.btn{height:74px;padding:0 30px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-size:30px;font-weight:900;white-space:nowrap;box-shadow:var(--sh)}
+.btn:active{transform:translateY(3px)}.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+/* 首頁：紅絨布幕與電影票 */
+#home .l{position:absolute;left:0;top:0;width:660px;height:900px;padding:46px 56px 46px 60px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:repeating-linear-gradient(90deg,rgba(0,0,0,.26) 0 6px,transparent 30px 52px,rgba(0,0,0,.26) 82px),linear-gradient(#a32636,#6d1623);box-shadow:8px 0 26px rgba(42,31,34,.35)}
+#home h1{font-size:128px;line-height:1.14;letter-spacing:4px;text-shadow:0 4px 0 rgba(0,0,0,.25)}#home h1 span{display:block;white-space:nowrap}#home h1 span+span{color:#ffd98a}
+#home p{font-size:33px;line-height:1.5;font-weight:700}
+#reel{width:100%;height:150px;display:block}
+#flt{display:flex;gap:12px}#flt button{flex:1;height:72px;border-radius:14px;border:2px solid rgba(255,255,255,.5);background:rgba(0,0,0,.22);font-size:27px;font-weight:900;white-space:nowrap}#flt button.on{background:#ffd98a;color:var(--red2);border-color:#ffd98a}
+.hb{display:flex;gap:12px}.hb .btn{color:var(--ink);height:88px;padding:0 18px;font-size:26px;border:0}.hb .pri{flex:1;font-size:36px;background:#ffd98a;color:var(--red2)}
+#grid{position:absolute;left:706px;top:46px;width:844px;height:808px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:16px}
+.tile{position:relative;background:radial-gradient(circle at 0 50%,transparent 13px,var(--card) 14px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 13px,var(--card) 14px) right/51% 100% no-repeat;filter:drop-shadow(0 4px 7px rgba(42,31,34,.2));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden}
+.tile .n{font-size:58px;line-height:1.1;color:var(--red)}.tile.done .n{font-size:32px;padding:0 20px;white-space:nowrap}
+#grid.big .n{font-size:96px}#grid.big .tile.done .n{font-size:32px}#grid.big .d{font-size:30px}
+.tile .d{font-size:24px;font-weight:900;color:var(--ink2)}.tile.done{opacity:.72}
+/* 上方列 */
+.top{z-index:3;position:absolute;left:40px;right:40px;top:24px;height:74px;display:flex;align-items:center;gap:20px}
+.top .no{font-size:40px;font-weight:900;flex:1}.top .no small{font-size:27px;color:var(--ink2);margin-left:14px}
+.top .no em{font-style:normal;font-size:26px;background:var(--red);color:#fff;border-radius:10px;padding:5px 16px;margin-left:16px;vertical-align:4px}
+/* 銀幕 */
+#scr{position:absolute;left:40px;top:116px;width:880px;height:495px;border-radius:14px;overflow:hidden;background:#17100f;box-shadow:0 0 0 10px #3a2024,0 0 0 13px var(--gold),var(--sh)}
+#scr .v{position:absolute;inset:0;opacity:0;pointer-events:none}#scr .v iframe,#scr .v>div{width:100%;height:100%;border:0}
+#cov{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;background:repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0 6px,transparent 34px 60px,rgba(0,0,0,.3) 92px),linear-gradient(#a32636,#641420)}
+#cov svg{width:300px;height:190px}#cov b{font-size:46px}#cov .pl{height:88px;padding:0 52px;border-radius:44px;background:#ffd98a;color:var(--red2);font-size:38px;font-weight:900}
+#cov .rl{transform-box:fill-box;transform-origin:center}#cov.go .rl{animation:sp 3s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#cov.go .rl{animation:none}}
+#mask{position:absolute;left:0;right:0;top:0;z-index:2;background:#0c0808;display:none}
+#play.sc:not(.rev) #v1{opacity:1}#play.sc:not(.rev) #cov{display:none}#play.sc:not(.rev) #mask{display:block}
+#play.rev #cov,#play:not(.rev) #ans,#play.rev #guess{display:none}#play.rev #scr .v.on{opacity:1;pointer-events:auto}
+/* 提示 */
+#hs{position:absolute;left:960px;right:40px;top:106px;height:515px;display:grid;grid-template-rows:1fr 1.45fr 1fr;grid-template-columns:1fr 1fr;gap:16px}
+#hs button{background:var(--card);border-radius:20px;box-shadow:var(--sh);border:3px solid var(--red);font-size:36px;font-weight:900;line-height:1.3;padding:8px 18px;overflow:hidden}
+#hs button small{display:block;font-size:26px;font-weight:700;color:var(--ink2)}#hs .w{grid-column:1/3}#hs button.used{border-color:var(--gold);background:#fff6df}
+#h2 .ft{display:block;font-size:50px;line-height:1.25;color:var(--red)}#h2 small i{font-style:normal;white-space:nowrap}
+#wd{position:absolute;left:40px;right:40px;top:644px;height:142px;background:var(--card);border-radius:20px;box-shadow:var(--sh);display:flex;align-items:center;justify-content:center;gap:16px}
+#wd span{font-size:32px;font-weight:900;margin-right:14px}#wd b{width:108px;height:108px;border-radius:14px;border:3px dashed #bfae97;display:grid;place-items:center;font-size:54px;color:#bfae97}
+#wd b.f{border:0;background:var(--red);color:#fff;font-family:"Noto Serif TC",serif;font-size:74px}
+.bot{position:absolute;left:40px;right:40px;bottom:22px;height:74px;display:flex;align-items:center;gap:16px}
+.bot .tip{flex:1;font-size:30px;font-weight:700;color:var(--ink2);white-space:nowrap}
+/* 答案 */
+#tabs{position:absolute;left:40px;top:630px;width:880px;height:84px;display:flex;gap:14px}#tabs button{flex:1;background:var(--card);border-radius:16px;box-shadow:var(--sh);border:4px solid var(--card);font-size:34px;font-weight:900}#tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
+#ctl{position:absolute;left:40px;top:726px;width:880px;height:62px;display:flex;gap:12px}#ctl .btn{height:62px;font-size:26px;padding:0 16px;flex:1}
+#msg{position:absolute;left:40px;top:542px;width:880px;height:69px;z-index:4;background:rgba(23,16,15,.94);color:#fff;font-size:27px;font-weight:700;display:none;align-items:center;justify-content:center;gap:24px}#msg a{color:#ffd98a}
+#rt{position:absolute;left:960px;right:40px;top:106px;height:682px;display:flex;flex-direction:column;gap:12px}
+#song{font-size:80px;line-height:1.2;height:98px;white-space:nowrap;overflow:hidden;color:var(--red)}
+#inf{font-size:27px;font-weight:700;line-height:1.45;height:80px;overflow:hidden}#inf b{font-weight:900}
+.bx{position:relative;background:var(--card);border-radius:18px;box-shadow:var(--sh);text-align:left;padding:16px 24px 14px;display:flex;flex-direction:column;overflow:hidden}
+.bx h3{font-size:25px;font-weight:900;color:var(--ink2);margin-bottom:6px;flex:none}.bx div{flex:1;min-height:0;font-weight:700;line-height:1.56;overflow:hidden}
+#story{flex:1;min-height:0}#talk{height:158px;background:var(--red2);color:#fff}#talk h3{color:#ffd98a}#talk div{line-height:1.36}
+mark{background:linear-gradient(transparent 52%,var(--mk) 52%);color:var(--red);font-weight:900;padding:0 2px}#talk mark{background:none;color:#ffe08a;padding:0}
+#play.big #scr{left:0;top:0;width:1600px;height:900px;border-radius:0;z-index:20;box-shadow:none}#small{display:none}#play.big #small{display:block;position:absolute;right:24px;top:24px;z-index:21}
+/* 對照表、放大 */
+#lt{position:absolute;left:40px;right:40px;top:112px;bottom:24px;overflow:auto;background:var(--card);border-radius:18px;padding:12px 24px;box-shadow:var(--sh)}
+#lt table{width:100%;border-collapse:collapse;font-size:23px;font-weight:700}#lt td,#lt th{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}#lt a{color:#8c1f2d}
+#zoom{position:absolute;inset:0;z-index:40;background:var(--card);display:none;padding:70px 100px}#zoom.on{display:flex;align-items:center;justify-content:center}
+#zt{max-width:100%;max-height:100%;overflow:hidden;font-weight:900;line-height:1.55}#zt.q{text-align:center;line-height:1.6}#zt.q p{display:block}#zt mark{padding:0 6px;background:linear-gradient(transparent 46%,var(--mk) 46%)}
+</style></head><body><div id="stage">
+<div class="view" id="home"><div class="l">
+ <h1 class="se"><span>電影金曲</span><span>猜猜看</span></h1>
+ <svg id="reel" viewBox="0 0 620 150" aria-hidden="true"><path d="M75 137H545V150H75z" fill="#2a1416"/><path d="M75 143.500H545" stroke="#ffd98a" stroke-width="5" stroke-dasharray="9 9"/><g class="rl"><circle cx="75" cy="75" r="62" fill="#ffd98a"/><circle cx="105.0" cy="75.0" r="13" fill="#641420"/><circle cx="84.3" cy="103.5" r="13" fill="#641420"/><circle cx="50.7" cy="92.7" r="13" fill="#641420"/><circle cx="50.7" cy="57.3" r="13" fill="#641420"/><circle cx="84.3" cy="46.5" r="13" fill="#641420"/><circle cx="75" cy="75" r="8" fill="#641420"/></g><g class="rl"><circle cx="545" cy="75" r="62" fill="#ffd98a"/><circle cx="575.0" cy="75.0" r="13" fill="#641420"/><circle cx="554.3" cy="103.5" r="13" fill="#641420"/><circle cx="520.7" cy="92.7" r="13" fill="#641420"/><circle cx="520.7" cy="57.3" r="13" fill="#641420"/><circle cx="554.3" cy="46.5" r="13" fill="#641420"/><circle cx="545" cy="75" r="8" fill="#641420"/></g><path d="M200 30h220v84H200z" fill="#2a1416"/><path d="M200 40h220M200 104h220" stroke="#ffd98a" stroke-width="8" stroke-dasharray="12 12"/><path d="M290 52v40l38-20z" fill="#ffd98a"/></svg>
+ <p>先聽一段電影歌曲，猜猜歌名。<br>猜不到，就看電影畫面找線索。</p>
+ <div id="flt"></div>
+ <div class="hb"><button class="btn pri" id="bGo"></button><button class="btn" id="bList">歌曲對照表</button><button class="btn" id="bReset">重新開始</button></div>
+</div><div id="grid"></div></div>
+<div class="view" id="play">
+ <div class="top"><button class="btn" id="bHome">回目錄</button><div class="no" id="no"></div></div>
+ <div id="scr"><div class="v" id="v0"></div><div class="v" id="v1"></div><div id="mask"></div>
+  <div id="cov"><svg viewBox="0 0 300 160" aria-hidden="true"><g class="rl"><circle cx="80" cy="75" r="62" fill="#ffd98a"/><circle cx="110.0" cy="75.0" r="13" fill="#641420"/><circle cx="89.3" cy="103.5" r="13" fill="#641420"/><circle cx="55.7" cy="92.7" r="13" fill="#641420"/><circle cx="55.7" cy="57.3" r="13" fill="#641420"/><circle cx="89.3" cy="46.5" r="13" fill="#641420"/><circle cx="80" cy="75" r="8" fill="#641420"/></g><g class="rl"><circle cx="220" cy="75" r="62" fill="#ffd98a"/><circle cx="250.0" cy="75.0" r="13" fill="#641420"/><circle cx="229.3" cy="103.5" r="13" fill="#641420"/><circle cx="195.7" cy="92.7" r="13" fill="#641420"/><circle cx="195.7" cy="57.3" r="13" fill="#641420"/><circle cx="229.3" cy="46.5" r="13" fill="#641420"/><circle cx="220" cy="75" r="8" fill="#641420"/></g><path d="M80 143h140" stroke="#ffd98a" stroke-width="7"/></svg><b id="cs"></b><button class="pl" id="bPl"></button></div></div>
+ <button class="btn" id="small">縮回</button><div id="msg"></div>
+ <div id="guess"><div id="hs"><button id="h1" class="w"></button><button id="h2" class="w"></button><button id="h3">提示三<small>歌名第一個字</small></button><button id="h4">提示四<small>歌名最後一個字</small></button></div>
+  <div id="wd"></div>
+  <div class="bot"><span class="tip" id="tip" aria-live="polite"></span><button class="btn pri" id="bAns">公布答案</button></div></div>
+ <div id="ans"><div id="tabs"><button id="t0">歌曲影片</button><button id="t1"></button></div>
+  <div id="ctl"><button class="btn" id="bEar">早 2 秒</button><button class="btn" id="bLate">晚 2 秒</button><button class="btn" id="bBig">放大影片</button></div>
+  <div id="rt"><div id="song" class="se"></div><div id="inf"></div><button class="bx" id="story"><h3>歌與電影的故事（點一下放大）</h3><div></div></button><button class="bx" id="talk"><h3>聊一聊（點一下放大）</h3><div></div></button></div>
+  <div class="bot"><button class="btn" id="bBack">回到猜歌</button><span class="tip" id="tip2"></span><button class="btn pri" id="bNx"></button></div></div>
+</div>
+<div class="view" id="list"><div class="top"><button class="btn" id="bLh">回目錄</button><div class="no">歌曲對照表 <small>帶領者備課用，會看到答案</small></div></div><div id="lt"></div></div>
+<div id="zoom"><div id="zt"></div></div>
+</div>
+<script>
+const S=[{"t": "舊情綿綿", "l": "台語", "g": "a", "s": "洪一峰", "f": "舊情綿綿", "fh": "○○○○", "y": 1962, "d": "邵羅輝", "c": "洪一峰、白蓉", "sc": [24, 17, 0], "q": "你看過**台語片**嗎？那時候的戲院在哪裡，一張票多少錢？", "lb": "電影預告片", "ts": "這是一部**先有歌、才有電影**的作品。洪一峰作曲、葉俊麟作詞的歌在 1959 年唱紅，三年後導演邵羅輝把它拍成台語片，還請**洪一峰自己當男主角**，演一位鄉下的音樂老師。片中穿插了十首台語歌，觀眾買一張票，等於又看戲又聽歌。", "id": "qJzLvDFeB2Y", "tr": "lniWjrQIBLs", "st": 72.9, "ln": 20.0}, {"t": "梅花", "l": "國語", "g": "a", "s": "鄧麗君", "f": "梅花", "fh": "○○", "y": 1976, "d": "劉家昌", "c": "柯俊雄、張艾嘉、胡茵夢", "sc": [20, 17, 24], "q": "你在**學校或軍中**唱過這首歌嗎？還記得當時的情景嗎？", "lb": "電影預告片", "ts": "這首歌的**作詞、作曲和電影導演是同一個人：劉家昌**。歌寫在 1970 年代初，外交情勢最低迷的時候，他用越冷越開花的梅花替大家打氣。1976 年成為同名電影的主題曲，電影拿下**金馬獎最佳影片**。後來鄧麗君等許多歌手都唱過。", "id": "6nkluhHWUtc", "tr": "G5pkewnXWHc", "st": 43.7, "ln": 19.0}, {"t": "我是一片雲", "l": "國語", "g": "a", "s": "鳳飛飛", "f": "我是一片雲", "fh": "○○○○○", "y": 1977, "d": "陳鴻烈", "c": "林青霞、秦漢、秦祥林", "sc": [9, 16, 24], "q": "當年你比較喜歡**秦漢還是秦祥林**？有沒有和喜歡的人去看過電影？", "lb": "電影預告片", "ts": "電影改編自**瓊瑤的同名小說**，主題曲也由瓊瑤作詞、古月（左宏元）作曲。林青霞和秦漢、秦祥林是當年文藝片的黃金組合，再加上**鳳飛飛**的歌聲，觀眾走出戲院，嘴裡還在哼。那幾年的愛情片，幾乎都有一首讓人記住的主題曲。", "id": "OGxOJdC0bQE", "tr": "23lE57BMQJ0", "st": 51.7, "ln": 20.0}, {"t": "小城故事", "l": "國語", "g": "a", "s": "鄧麗君", "f": "小城故事", "fh": "○○○○", "y": 1979, "d": "李行", "c": "林鳳嬌、鍾鎮濤、葛香亭", "sc": [33, 17, 0], "q": "你的**家鄉**有什麼人情味或特產，最想介紹給別人？", "lb": "電影預告片", "ts": "歌裡的小城，在電影中就是**苗栗三義**。故事說一位剛出獄的青年到三義學木雕，重新做人，也遇見了不能說話的姑娘阿秀。林鳳嬌整部戲**幾乎沒有台詞**，全靠眼神和手勢，演活了這個角色。歌由莊奴作詞、湯尼作曲，**鄧麗君**主唱。", "id": "n-jHlCu0k2I", "tr": "0ENeCPwzn_Q", "st": 35.4, "ln": 20.0}, {"t": "橄欖樹", "l": "國語", "g": "a", "s": "齊豫", "f": "歡顏", "fh": "歡顏", "y": 1979, "d": "屠忠訓", "c": "胡慧中、張國柱", "sc": [203, 14, 24], "q": "年輕的時候，你最想去的**遠方**是哪裡？後來去成了嗎？", "lb": "電影預告片", "ts": "作詞的是作家**三毛**，作曲的是**李泰祥**，演唱的是當時還很年輕的**齊豫**。據說三毛最早寫的是一頭小毛驢，後來才改成橄欖樹。這首歌唱出那一代人對遠方的嚮往，也讓齊豫清亮的聲音，從此被大家記住。", "id": "LZb8fJZFhlo", "tr": "J7CtPcYkeQU", "st": 34.0, "ln": 20.0}, {"t": "原鄉人", "l": "國語", "g": "a", "s": "鄧麗君", "f": "原鄉人", "fh": "○○○", "y": 1980, "d": "李行", "c": "秦漢、林鳳嬌", "sc": [32, 17, 0], "q": "以前結婚有哪些**禁忌**？你家裡有沒有人為了感情堅持過？", "lb": "電影預告片", "ts": "這部電影說的是客家作家**鍾理和**的一生。他和**鍾平妹**相愛，卻因為**同姓不能結婚**的舊觀念遭到反對，兩人遠走他鄉。後來他生病、生活貧困，仍然拿著筆寫作，妻子靠勞力撐起一家人。歌由莊奴作詞、湯尼作曲，鄧麗君主唱。", "id": "9wjsKDIWc8Y", "tr": "oDj6nEITUNM", "st": 92.8, "ln": 20.0}, {"t": "酒矸倘賣無", "l": "國語", "g": "a", "s": "蘇芮", "f": "搭錯車", "fh": "搭錯車", "y": 1983, "d": "虞戡平", "c": "孫越、劉瑞琪、江霞", "sc": [38, 13, 0], "q": "小時候巷子裡，你聽過哪些**叫賣聲**？可以學給大家聽嗎？", "lb": "電影預告片", "ts": "歌名是**收空酒瓶的叫賣聲**，意思是「有沒有空酒瓶要賣？」電影裡，啞巴老兵靠撿酒瓶，把撿來的女嬰養大。女兒成了歌星，卻漸漸和他疏遠，最後才用這首歌說出感謝。**孫越**演活了不會說話的父親，拿下**金馬影帝**。", "id": "2oZIEr1ghbE", "tr": "SpWR0sSEgMc", "st": 90.2, "ln": 20.0}, {"t": "魯冰花", "l": "國語", "g": "a", "s": "曾淑勤", "f": "魯冰花", "fh": "○○○", "y": 1989, "d": "楊立國", "c": "于寒、黃坤玄、李淑楨", "sc": [24, 17, 0], "q": "小時候，有沒有哪位**老師**特別看見你的長處？", "lb": "電影預告片", "ts": "電影改編自**鍾肇政**的小說，說一個很會畫畫的茶農孩子，才華一直沒有被大人看見。魯冰花種在茶園裡，花謝之後**化作肥料滋養茶樹**，就像母親的付出。作詞的姚謙聽導演說完故事，只用了**半小時**就寫出副歌的詞。", "id": "i6ZLtqoDE4k", "tr": "QS02RDRH22Y", "st": 108.4, "ln": 14.0}, {"t": "當年情", "l": "粵語", "g": "b", "s": "張國榮", "f": "英雄本色", "fh": "英雄本色", "y": 1986, "d": "吳宇森", "c": "周潤發、狄龍、張國榮", "sc": [26, 15, 24], "q": "你有沒有認識**三十年以上的老朋友**？當初是怎麼認識的？", "lb": "電影預告片", "ts": "電影講的是**兄弟情義**，歌的背後也有一段情義。導演吳宇森和填詞的**黃霑**是多年老友，吳宇森說，黃霑**沒有收錢**就為這首歌填了詞，紀念兩人的友情。作曲的是顧嘉煇，主唱張國榮也在片中飾演弟弟。", "id": "cYo047rraQw", "tr": "BpKu6JvM_wE", "st": 56.5, "ln": 20.0}, {"t": "倩女幽魂", "l": "粵語", "g": "b", "s": "張國榮", "f": "倩女幽魂", "fh": "○○○○", "y": 1987, "d": "程小東", "c": "張國榮、王祖賢、午馬", "sc": [51, 13, 0], "q": "小時候大人都講過什麼**鬼故事**？你最怕哪一個？", "lb": "電影預告片", "ts": "故事出自清朝蒲松齡的**《聊齋志異》**，書生寧采臣遇見女鬼**聶小倩**。監製徐克小時候看過老版本的《倩女幽魂》，一直念念不忘，長大後決定自己重拍。王祖賢一身白衣的模樣，成了許多人心中的**經典女鬼**。主題曲由黃霑寫詞作曲。", "id": "WSyt2oIiqZ0", "tr": "p_gcB9E-qoA", "st": 44.9, "ln": 20.0}, {"t": "滾滾紅塵", "l": "國語", "g": "b", "s": "陳淑樺、羅大佑", "f": "滾滾紅塵", "fh": "○○○○", "y": 1990, "d": "嚴浩", "c": "林青霞、秦漢、張曼玉", "sc": [30, 17, 24], "q": "你聽過長輩講**戰亂或逃難**的故事嗎？印象最深的是什麼？", "lb": "電影預告片", "ts": "編劇是作家**三毛**，寫的是戰亂年代裡一段身不由己的愛情。電影拿下**金馬獎最佳劇情片**，林青霞也得到最佳女主角。主題曲由**羅大佑**寫詞作曲，和陳淑樺一起唱。頒獎典禮後不久，三毛就離開人世，這部電影也成了她留給影迷的紀念。", "id": "qVm3GdOd2P8", "tr": "xL8tClENb-Y", "st": 97.3, "ln": 14.0}, {"t": "滄海一聲笑", "l": "國語", "g": "b", "s": "黃霑、羅大佑、徐克", "f": "笑傲江湖", "fh": "笑傲江湖", "y": 1990, "d": "胡金銓等人", "c": "許冠傑、葉童、張學友", "sc": [94, 15, 0], "q": "你做過什麼事情，**失敗很多次**才成功？", "lb": "電影預告片", "ts": "黃霑寫這首歌，草稿被監製徐克**退了六次**。後來他在書裡讀到一句古話**「大樂必易」**，意思是最偉大的音樂一定很簡單。他恍然大悟，用最簡單的旋律重寫，結果成了經典。這個版本由**黃霑、羅大佑、徐克**三人合唱，豪氣十足。", "id": "j0K27MndYBk", "tr": "UkOl0099Ki4", "st": 35.1, "ln": 20.0}, {"t": "男兒當自強", "l": "粵語", "g": "b", "s": "林子祥", "f": "黃飛鴻之二", "fh": "黃飛鴻之二", "y": 1992, "d": "徐克", "c": "李連杰、關之琳、甄子丹", "sc": [82, 10, 0], "q": "黃飛鴻的**起手式**怎麼擺？我們一起站穩或坐穩，比比看。", "lb": "電影預告片", "ts": "這首歌的旋律來自古曲**〈將軍令〉**，由黃霑改編填詞，**林子祥**唱得氣勢十足。它最早用在 1991 年的《黃飛鴻》，第二集乾脆把歌名放進片名，叫《黃飛鴻之二：男兒當自強》。後來只要前奏一響，大家就會想到黃飛鴻擺出的**起手式**。", "id": "U_EgeFUTbW4", "tr": "uvSfl3NaLos", "st": 36.7, "ln": 18.0}, {"t": "當愛已成往事", "l": "國語", "g": "b", "s": "林憶蓮、李宗盛", "f": "霸王別姬", "fh": "霸王別姬", "y": 1993, "d": "陳凱歌", "c": "張國榮、張豐毅、鞏俐", "sc": [24, 16, 24], "q": "你看過**京劇、歌仔戲或布袋戲**嗎？最喜歡哪一齣？", "lb": "電影預告片", "ts": "電影講兩位**京劇演員**一輩子的恩怨，拿下坎城影展最高榮譽**金棕櫚獎**。主題曲由李宗盛寫詞作曲。據說導演起初不想讓流行歌出現在片中，是製片人**徐楓**出面，才把他說服。主演張國榮後來也錄了自己的版本。", "id": "IKA47rEDVSs", "tr": "QBjd8KKl27U", "st": 121.6, "ln": 18.0}, {"t": "甜蜜蜜", "l": "國語", "g": "b", "s": "鄧麗君", "f": "甜蜜蜜", "fh": "○○○", "y": 1996, "d": "陳可辛", "c": "黎明、張曼玉", "sc": [0, 17, 0], "q": "你坐過誰的**腳踏車後座**？或是載過誰？", "lb": "電影修復片段", "ts": "歌的旋律來自**印尼民謠**，1979 年由鄧麗君唱紅。1995 年鄧麗君過世，導演陳可辛拍了這部電影**紀念她**。兩個到香港打拚的年輕人，因為喜歡鄧麗君而走近，**騎腳踏車載人、哼著這首歌**的畫面，成了影史經典。", "id": "5eF8oOWtsk4", "tr": "rXRG_-8Ib48", "st": 27.5, "ln": 20.0}, {"t": "不能說的秘密", "l": "國語", "g": "c", "s": "周杰倫", "f": "不能說的秘密", "fh": "○○○○○○", "y": 2007, "d": "周杰倫", "c": "周杰倫、桂綸鎂、黃秋生", "sc": [32, 16, 18], "q": "你的**母校**現在變成什麼樣子了？最近一次回去是什麼時候？", "lb": "電影預告片", "ts": "這是**周杰倫第一次當導演**，自己也演男主角。片中的校園就是他的母校**淡江中學**，等於帶著觀眾回到自己讀書的地方。主題曲由周杰倫作曲、方文山作詞。片中的**鬥琴**橋段很有名，讓許多孩子吵著要學鋼琴。", "id": "uIWypArI73w", "tr": "rkMRyxP_BXU", "st": 109.4, "ln": 20.0}, {"t": "國境之南", "l": "國語", "g": "c", "s": "范逸臣", "f": "海角七號", "fh": "海角七號", "y": 2008, "d": "魏德聖", "c": "范逸臣、田中千繪", "sc": [47, 17, 0], "q": "片中的茂伯是**郵差**。你有沒有保存很久、捨不得丟的信？", "lb": "電影預告片", "ts": "電影的場景在**恆春**，一群不同年紀的人臨時組成樂團。它沒有太多宣傳，靠觀眾**口耳相傳**，創下全台超過 **5 億元**的票房。這首歌由嚴云農作詞、曾志豪作曲，拿下**金馬獎最佳原創電影歌曲**。演老郵差「國寶」茂伯的角色，也讓大家笑著記住了。", "id": "oyQZg2X_cd0", "tr": "YZSZN3SxljY", "st": 69.9, "ln": 20.0}, {"t": "那些年", "l": "國語", "g": "c", "s": "胡夏", "f": "那些年，我們一起追的女孩", "fh": "○○○，我們一起追的女孩", "y": 2011, "d": "九把刀", "c": "柯震東、陳妍希", "sc": [81, 16, 0], "q": "**學生時代**，你有沒有偷偷喜歡過的人？現在可以說了嗎？", "lb": "電影預告片", "ts": "作家**九把刀**把自己的青春寫成小說，再親自當導演拍成電影。拍攝地就在彰化，連學校都是他的母校**精誠中學**。歌詞也由他自己寫，作曲的是日本音樂人**木村充利**。電影在台灣和香港都非常賣座，掀起一陣青春片熱潮。", "id": "xWzlwGVQ6_Q", "tr": "ew_1b8SXu1U", "st": 70.4, "ln": 17.0}, {"t": "小幸運", "l": "國語", "g": "c", "s": "田馥甄", "f": "我的少女時代", "fh": "我的少女時代", "y": 2015, "d": "陳玉珊", "c": "宋芸樺、王大陸", "sc": [12, 17, 24], "q": "你年輕時的**偶像**是誰？有沒有收集過照片、海報或卡帶？", "lb": "電影預告片", "ts": "作曲的 JerryC 把劇本**讀了兩遍**，才寫出這首歌。導演找田馥甄來唱，是因為覺得她的歌迷**橫跨不同年紀**。電影裡的女主角迷戀**劉德華**，而劉德華本人讀完劇本後，不但客串演出，還投資了這部電影。", "id": "_sQSXwdtxlY", "tr": "oj6gYbvbc-0", "st": 183.2, "ln": 20.0}, {"t": "刻在我心底的名字", "l": "國語", "g": "c", "s": "盧廣仲", "f": "刻在你心底的名字", "fh": "○○○○○○○○（和歌名只差一個字）", "y": 2020, "d": "柳廣輝", "c": "陳昊森、曾敬驊", "sc": [76, 15, 24], "q": "有沒有哪個人的**名字**，你一直放在心裡？想對他說什麼？", "lb": "電影預告片", "ts": "電影叫刻在「**你**」心底，歌叫刻在「**我**」心底，這一個字的差別是劇組**故意安排**的，讓每個人都能把歌獻給自己最愛的人。故事發生在**解嚴前後**，兩位高中男生不敢說出口的感情。這首歌拿下**金馬獎最佳原創電影歌曲**。", "id": "m78lJuzftcc", "tr": "N5XdVm3BQY0", "st": 119.4, "ln": 20.0}, {"t": "孤味", "l": "台語", "g": "c", "s": "陳淑芳、于子育", "f": "孤味", "fh": "○○", "y": 2020, "d": "許承傑", "c": "陳淑芳、謝盈萱、徐若瑄", "sc": [22, 16, 24], "q": "你家的**拿手菜**是哪一道？是誰教的，傳給誰了？", "lb": "電影預告片", "ts": "「孤味」是台語，指**只專心做好一道菜**，也用來形容人專注、堅持。片中的阿嬤靠一味小吃，把三個女兒養大。唱這首歌的，就是分別飾演**老年和青年阿嬤**的陳淑芳與于子育。陳淑芳演戲超過六十年，以這部片拿下**金馬影后**。", "id": "rqO9N8-XJyY", "tr": "UKHhlhQROH4", "st": 61.4, "ln": 20.0}, {"t": "三八阿花吹喇叭", "l": "台語", "g": "c", "s": "糯米糰", "f": "總舖師", "fh": "總舖師", "y": 2013, "d": "陳玉勳", "c": "林美秀、夏于喬、楊祐寧", "sc": [24, 17, 0], "q": "吃過最難忘的**辦桌**是誰的喜事？最喜歡哪一道菜？", "lb": "電影預告片", "ts": "電影說的是台灣的**辦桌文化**：三位傳奇大廚、一場料理大賽，還有散落各地的古早味。主唱**馬念先**為了這首歌，找回解散多年的**糯米糰**團員一起錄音，歌詞俏皮，節奏讓人想跟著搖。電影在台灣賣出約 **3 億元**票房。", "id": "sPdup528aHo", "tr": "Vn6HgAQXaSQ", "st": 43.4, "ln": 20.0}],K="movie1.";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LS={g:k=>{try{return JSON.parse(localStorage.getItem(K+k))}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}};
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);$("#stage").style.transform=`scale(${s}) translate(-50%,-50%)`}addEventListener("resize",fit);fit();
+const GP={a:"懷舊國片",b:"華語經典",c:"青春國片"},FL={all:["全部",()=>1],a:[GP.a,a=>a.g==="a"],b:[GP.b,a=>a.g==="b"],c:[GP.c,a=>a.g==="c"]};
+const shuf=()=>{const a=S.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let ORD=LS.g("ord");if(!Array.isArray(ORD)||ORD.length!==S.length||new Set(ORD).size!==S.length||ORD.some(x=>!S[x])){ORD=shuf();LS.s("ord",ORD)}
+let done=new Set((LS.g("done")||[]).filter(x=>S[x])),flt=FL[LS.g("flt")]?LS.g("flt"):"all",off=LS.g("off")||{};
+let pos=0,H=[0,0,0,0,0],rev=0,sel=-1,sess=0,heard=0,tab=0;
+const L=()=>ORD.filter(i=>FL[flt][1](S[i])),cur=()=>S[L()[pos]];
+const show=v=>$$(".view").forEach(x=>x.classList.toggle("on",x.id===v));
+function fitT(e,max,min){let f=max;e.style.fontSize=f+"px";while(f>min&&(e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1))e.style.fontSize=--f+"px"}
+const rich=t=>t.replace(/\*\*(.+?)\*\*/g,"<mark>$1</mark>");
+const undone=()=>{const p=L().findIndex(i=>!done.has(i));return p<0?0:p};
+function home(){kill();show("home");$("#flt").innerHTML="";
+ for(const k in FL){const b=document.createElement("button");b.className=k===flt?"on":"";b.textContent=FL[k][0];b.setAttribute("aria-pressed",k===flt);b.onclick=()=>{flt=k;LS.s("flt",k);home()};$("#flt").append(b)}
+ $("#grid").innerHTML="";$("#grid").classList.toggle("big",L().length<=9);$("#grid").style.gridTemplateColumns=`repeat(${L().length>9?4:2},1fr)`;
+ L().forEach((si,p)=>{const a=S[si],d=done.has(si),b=document.createElement("button");b.className="tile"+(d?" done":"");
+  b.innerHTML=`<span class="n se">${d?a.t:p+1}</span><span class="d">${d?a.y+" 年":GP[a.g]}</span>`;b.setAttribute("aria-label",d?a.t:`第 ${p+1} 首`);b.onclick=()=>open_(p);$("#grid").append(b);if(d)fitT(b.querySelector(".n"),L().length>9?32:60,18)});
+ const n=L().filter(i=>done.has(i)).length;$("#bGo").textContent=n&&n<L().length?`接著猜第 ${undone()+1} 首`:"開始猜歌"}
+function open_(p){kill();pos=p;H=[0,0,0,0,0];rev=heard=0;sel=-1;show("play");render();prep()}
+function render(){const a=cur(),c=[...a.t],P=$("#play").classList;P.toggle("rev",!!rev);if(rev||sel!==1)P.remove("sc");
+ $("#no").innerHTML=`第 ${pos+1} 首<small>共 ${L().length} 首</small><em>${GP[a.g]}・${a.l}歌</em>`;if(rev)return;
+ $("#cov").classList.toggle("go",sel>=0);$("#cs").textContent=sel===0?"播放中，仔細聽":sel===1?"電影畫面準備中":heard?"再聽一次，或打開提示":"電影歌曲，準備開演";
+ $("#bPl").style.display=sel===1?"none":"";$("#bPl").textContent=sel===0?"停止":heard?"再聽一次":"播放歌曲";
+ $("#h1").innerHTML=(H[1]?"再看一次電影畫面":"提示一　電影畫面")+"<small>無聲播放一小段預告</small>";
+ $("#h2").innerHTML=H[2]?`<small>電影名稱</small><span class="ft se">${a.fh}</span><small>${a.fh===a.f?"":a.fh.includes("差")?"":a.fh.replace(/○/g,"")?"○ 就是歌名　":"片名和歌名一樣　"}<i>${a.y} 年</i>　<i>主演：${a.c}</i></small>`:"提示二　電影名稱<small>片名、年代和主演</small>";
+ if(H[2])$("#h2 .ft").style.fontSize=(a.fh.length>13?32:a.fh.length>9?40:58)+"px";
+ for(let i=1;i<5;i++)$("#h"+i).classList.toggle("used",!!H[i]);
+ $("#wd").innerHTML="<span>歌名</span>"+c.map((x,i)=>(H[3]&&i===0)||(H[4]&&i===c.length-1)?`<b class="f">${x}</b>`:"<b>？</b>").join("");
+ $("#tip").textContent=T||(sel===0?"聽旋律，也聽歌手的聲音":sel===1?"看看演員、服裝和場景，想到哪部電影？":!heard?"先按播放，聽一段電影歌曲":H.indexOf(0,1)<0?"提示都打開了，一起說出歌名":"猜到了嗎？需要的話，打開下一個提示");T=""}
+let T="";
+let api_=null;const api=()=>api_||(api_=new Promise((r,j)=>{window.onYouTubeIframeAPIReady=r;const t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";t.onerror=()=>{api_=null;j("net")};document.head.append(t)}));
+// 播放器 0=歌曲 1=預告片；各自從指定秒數開始
+let P=[],tm=0,wd=0,un=0;const ID=i=>i?cur().tr:cur().id,ST=i=>i?(rev?0:Math.max(0,cur().sc[0]-4)):Math.max(0,cur().st+(off[cur().id]||0));
+function mk(i){if(P[i])return P[i];const s=sess,o=P[i]={p:null};
+ o.pr=api().then(()=>new Promise((r,j)=>{if(s!==sess)return j("old");$("#v"+i).innerHTML="<div></div>";
+  new YT.Player($("#v"+i).firstChild,{videoId:ID(i),width:"100%",height:"100%",playerVars:{start:Math.floor(ST(i)),controls:1,rel:0,playsinline:1,iv_load_policy:3,cc_load_policy:0},
+   events:{onReady:e=>{o.p=e.target;r(e.target)},onError:e=>{if(P[i]===o)P[i]=null;j(e.data)}}})})).catch(e=>{if(P[i]===o)P[i]=null;throw e});return o}
+function prep(){const s=sess;[0,1].forEach(i=>setTimeout(()=>{if(s===sess)mk(i).pr.catch(()=>{})},i*500))}
+function halt(){clearInterval(tm);clearTimeout(wd);un=0;$("#play").classList.remove("sc");P.forEach(o=>{try{o&&o.p&&o.p.pauseVideo()}catch(e){}})}
+function kill(){sess++;halt();P.forEach(o=>{try{o&&o.p&&o.p.destroy()}catch(e){}});P=[];$$("#scr .v").forEach(e=>{e.innerHTML="";e.classList.remove("on")});$("#play").classList.remove("big");$("#msg").style.display="none"}
+function stop(){halt();sel=-1;render()}
+function fail(i,t){if(!rev){halt();sel=-1;T=t;render();return}const m=$("#msg");m.style.display="flex";m.innerHTML=`<span>${t}</span><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${ID(i)}&t=${Math.floor(ST(i))}s">在 YouTube 開啟</a>`}
+function run(i,len,mute,end){halt();sel=i;const s=sess,r=rev;mk(i).pr.then(p=>{if(s!==sess||sel!==i||r!==rev)return;const t0=ST(i),k=Date.now();if(mute)p.mute();else p.unMute();p.setVolume(100);p.seekTo(t0,true);p.playVideo();
+  wd=setTimeout(()=>{const x=p.getPlayerState();if(x!==1&&x!==3)fail(i,rev?"請點影片中間的播放鈕":"沒有開始播嗎？請再按一次")},12000);
+  if(len)tm=setInterval(()=>{const c=p.getCurrentTime();if(Date.now()-k<1200)return;if(mute)scene(p);if(p.getPlayerState()!==1)return;if(c>=t0+len&&c<t0+len+3){clearInterval(tm);end()}},150)}).catch(e=>{if(s===sess&&sel===i&&r===rev&&e!=="old")fail(i,"這支影片暫時放不出來，請再按一次")})}
+function listen(){heard=1;run(0,cur().ln,0,stop);render()}
+// 電影畫面：YouTube 開播或卡頓時會短暫顯示影片標題，所以連續播滿 3.4 秒才拉開布幕，一卡住就合上
+function scene(p){const C=$("#play").classList;if(p.getPlayerState()!==1){un=0;C.remove("sc");return}if(!un)un=Date.now();if(Date.now()-un>3400&&p.getCurrentTime()>=cur().sc[0]){$("#mask").style.height=cur().sc[2]+"%";C.add("sc")}}
+function look(){H[1]=1;un=0;run(1,Math.min(4,cur().sc[0])+cur().sc[1],1,stop);render()}
+function reveal(){halt();rev=1;sel=-1;done.add(L()[pos]);LS.s("done",[...done]);render();const a=cur();
+ $("#song").textContent=a.t;fitT($("#song"),80,40);$("#inf").innerHTML=`演唱：<b>${a.s}</b>　電影：<b>《${a.f}》</b>${a.y}<br>導演：${a.d}　主演：${a.c}`;fitT($("#inf"),27,18);
+ $("#t1").textContent=a.lb;const s=$("#story div"),t=$("#talk div");s.innerHTML=rich(a.ts);fitT(s,36,20);t.innerHTML=rich(a.q);fitT(t,32,22);
+ $("#bNx").textContent=pos>=L().length-1?"回目錄":"下一首";watch(0)}
+function watch(i){tab=i;$("#msg").style.display="none";[0,1].forEach(j=>{$("#t"+j).classList.toggle("on",j===i);$("#v"+j).classList.toggle("on",j===i)});
+ $("#bEar").style.visibility=$("#bLate").style.visibility=i?"hidden":"";run(i,0,0);$("#tip2").textContent=i?"看看電影的年代、服裝和場景":"跟著歌手一起哼唱"}
+const shift=d=>{const v=cur();off[v.id]=Math.max(-v.st,(off[v.id]||0)+d);LS.s("off",off);watch(0)};
+const next=()=>pos>=L().length-1?home():open_(pos+1);
+const hint=n=>{if(n===1)return sel===1?stop():look();H[n]=1;render()};
+const back=()=>{halt();rev=0;sel=-1;$("#play").classList.remove("big");$("#msg").style.display="none";$$("#scr .v").forEach(e=>e.classList.remove("on"));render()};
+const big=()=>$("#play").classList.toggle("big");
+function zoom(h,q){const z=$("#zt");$("#zoom").classList.add("on");z.classList.toggle("q",!!q);z.innerHTML=h;let f=q?120:84;for(;f>36;f--){z.style.fontSize=f+"px";if(z.scrollHeight<=760&&z.scrollWidth<=1400&&(!q||[...z.children].every(e=>e.getClientRects().length&&e.offsetHeight<f*1.7)))break}}
+const lines=t=>(t.match(/[^，。？]+[，。？]*/g)||[t]).map(x=>`<p>${x}</p>`).join("");
+$("#bGo").onclick=()=>open_(undone());$("#bReset").onclick=()=>{done.clear();LS.s("done",[]);ORD=shuf();LS.s("ord",ORD);home()};
+$("#bHome").onclick=$("#bLh").onclick=home;$("#bPl").onclick=()=>sel===0?stop():listen();
+[1,2,3,4].forEach(n=>$("#h"+n).onclick=()=>hint(n));$("#bAns").onclick=reveal;$("#bBack").onclick=back;$("#bNx").onclick=next;
+$("#t0").onclick=()=>watch(0);$("#t1").onclick=()=>watch(1);$("#bEar").onclick=()=>shift(-2);$("#bLate").onclick=()=>shift(2);$("#bBig").onclick=$("#small").onclick=big;
+$("#story").onclick=()=>zoom(rich(cur().ts));$("#talk").onclick=()=>zoom(lines(rich(cur().q)),1);$("#zoom").onclick=()=>$("#zoom").classList.remove("on");
+const yt=(i,t)=>`<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${i}">${t}</a>`;
+$("#bList").onclick=()=>{show("list");$("#lt").innerHTML="<table><tr><th>歌名</th><th>演唱</th><th>電影</th><th>年份</th><th>主演</th></tr>"+S.map(a=>`<tr><td>${yt(a.id,a.t)}</td><td>${a.s}</td><td>${yt(a.tr,a.f)}</td><td>${a.y}</td><td>${a.c}</td></tr>`).join("")+"</table>"};
+addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;if($("#zoom").classList.contains("on")){$("#zoom").classList.remove("on");e.preventDefault();return}
+ if(k==="Escape"){$("#play").classList.contains("big")?big():home();return}if(!$("#play").classList.contains("on"))return;
+ if(!rev&&k>="1"&&k<="4"){hint(+k);return}
+ if(k==="ArrowRight"){e.preventDefault();if(rev)next();else{const n=H.indexOf(0,1);n<0?reveal():hint(n)}}else if(k==="ArrowLeft"&&rev){e.preventDefault();back()}else if(rev&&k==="f")big()});
+setTimeout(()=>api().catch(()=>{}),200);home();
+document.fonts&&document.fonts.ready.then(()=>{if($("#home").classList.contains("on"))home()});
+</script></body></html>
