@@ -118,7 +118,7 @@ function render(){const a=cur(),c=[...a.t],P=$("#play").classList;P.toggle("rev"
  $("#no").innerHTML=`第 ${pos+1} 首<small>共 ${L().length} 首</small><em>${GP[a.g]}・${a.l}歌</em>`;if(rev)return;
  $("#cov").classList.toggle("go",sel>=0);$("#cs").textContent=sel===0?"播放中，仔細聽":sel===1?"電影畫面準備中":heard?"再聽一次，或打開提示":"電影歌曲，準備開演";
  $("#bPl").style.display=sel===1?"none":"";$("#bPl").textContent=sel===0?"停止":heard?"再聽一次":"播放歌曲";
- $("#h1").innerHTML=(H[1]?"再看一次電影畫面":"提示一　電影畫面")+"<small>無聲播放一小段預告</small>";
+ $("#h1").innerHTML=(H[1]?"再看一次電影畫面":"提示一　電影畫面")+"<small>播放一小段預告，有聲音</small>";
  $("#h2").innerHTML=H[2]?`<small>電影名稱</small><span class="ft se">${a.fh}</span><small>${a.fh===a.f?"":a.fh.includes("差")?"":a.fh.replace(/○/g,"")?"○ 就是歌名　":"片名和歌名一樣　"}<i>${a.y} 年</i>　<i>主演：${a.c}</i></small>`:"提示二　電影名稱<small>片名、年代和主演</small>";
  if(H[2])$("#h2 .ft").style.fontSize=(a.fh.length>13?32:a.fh.length>9?40:58)+"px";
  for(let i=1;i<5;i++)$("#h"+i).classList.toggle("used",!!H[i]);
@@ -142,7 +142,7 @@ function run(i,len,mute,end){halt();sel=i;const s=sess,r=rev;mk(i).pr.then(p=>{i
   if(len)tm=setInterval(()=>{const c=p.getCurrentTime();if(Date.now()-k<1200)return;if(mute)scene(p);if(p.getPlayerState()!==1)return;if(c>=t0+len&&c<t0+len+3){clearInterval(tm);end()}},150)}).catch(e=>{if(s===sess&&sel===i&&r===rev&&e!=="old")fail(i,"這支影片暫時放不出來，請再按一次")})}
 function listen(){heard=1;run(0,cur().ln,0,stop);render()}
 // 電影畫面：YouTube 開播或卡頓時會短暫顯示影片標題，所以連續播滿 3.4 秒才拉開布幕，一卡住就合上
-function scene(p){const C=$("#play").classList;if(p.getPlayerState()!==1){un=0;C.remove("sc");return}if(!un)un=Date.now();if(Date.now()-un>3400&&p.getCurrentTime()>=cur().sc[0]){$("#mask").style.height=cur().sc[2]+"%";C.add("sc")}}
+function scene(p){const C=$("#play").classList;if(p.getPlayerState()!==1){un=0;C.remove("sc");p.mute();return}if(!un)un=Date.now();if(Date.now()-un>3400&&p.getCurrentTime()>=cur().sc[0]){$("#mask").style.height=cur().sc[2]+"%";if(!C.contains("sc")){p.unMute();p.setVolume(100);C.add("sc")}}}
 function look(){H[1]=1;un=0;run(1,Math.min(4,cur().sc[0])+cur().sc[1],1,stop);render()}
 function reveal(){halt();rev=1;sel=-1;done.add(L()[pos]);LS.s("done",[...done]);render();const a=cur();
  $("#song").textContent=a.t;fitT($("#song"),80,40);$("#inf").innerHTML=`演唱：<b>${a.s}</b>　電影：<b>《${a.f}》</b>${a.y}<br>導演：${a.d}　主演：${a.c}`;fitT($("#inf"),27,18);
